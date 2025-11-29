@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="lv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spoks — PixelArt</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Spoks (16×16)</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Sākums</a></li>
+          <li><a href="pumpkin.html">Ķirbis</a></li>
+          <li><a href="ghost.html">Spoks</a></li>
+          <li><a href="bat.html">Galvenais ceļš</a></li>
+          <li><a href="candy.html">Konfekte</a></li>
+          <li><a href="hat.html">Cepure</a></li>
+          <li><a href="skull.html">Galvaskauss</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <section class="page-main">
+        <h2>Spoka attēls</h2>
+        <p>Krāsas: 0=fonā,5=gaiši pelēks (spoks),2=melns (acis/mute)</p>
+        <div id="canvas" aria-label="Spoka pikseļu attēls"></div>
+      </section>
+    </main>
+    <footer>
+      <p><a href="index.html">Atpakaļ</a></p>
+    </footer>
+    <script>
+      const pattern = [
+        "0000000000000000",
+        "0000000555000000",
+        "0000055555550000",
+        "0000555555555000",
+        "0005522552255500",
+        "0055522552255500",
+        "0055555555555500",
+        "0055255555525500",
+        "0055522222255500",
+        "0055555555555000",
+        "0005555555550000",
+        "0000555555500000",
+        "0000055555000000",
+        "0000005550000000",
+        "0000055500000000",
+        "0000555000000000"
+      ];
+      function render(pattern){
+        const canvas = document.getElementById('canvas');
+        canvas.innerHTML = '';
+        canvas.className = 'pixel-canvas';
+        for(const row of pattern){
+          for(const ch of row){
+            const d = document.createElement('div');
+            d.className = 'pixel c-'+(ch=="5"?5:0);
+            if(ch==='2') d.className='pixel c-2';
+            canvas.appendChild(d);
+          }
+        }
+      }
+      render(pattern);
+    </script>
+  </body>
+  </html>

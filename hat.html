@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="lv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cepure — PixelArt</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Raganas cepure (16×16)</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Sākums</a></li>
+          <li><a href="pumpkin.html">Ķirbis</a></li>
+          <li><a href="ghost.html">Spoks</a></li>
+          <li><a href="bat.html">Galvenais ceļš</a></li>
+          <li><a href="candy.html">Konfekte</a></li>
+          <li><a href="hat.html">Cepure</a></li>
+          <li><a href="skull.html">Galvaskauss</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <section class="page-main">
+        <h2>Raganas cepure</h2>
+        <p>Krāsas: 2=melna (cepure),5=pelēka (apmale),0=fonā</p>
+        <div id="canvas" aria-label="Cepures pikseļu attēls"></div>
+      </section>
+    </main>
+    <footer>
+      <p><a href="index.html">Atpakaļ</a></p>
+    </footer>
+    <script>
+      const pattern = [
+        "0000000000000000",
+        "0000000000000000",
+        "0000022222200000",
+        "0000222222220000",
+        "0002222222222000",
+        "0022222222222200",
+        "0022200000022200",
+        "0022000000002200",
+        "0020000000000200",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ];
+      function render(pattern){
+        const canvas = document.getElementById('canvas');
+        canvas.innerHTML = '';
+        canvas.className = 'pixel-canvas';
+        for(const row of pattern){
+          for(const ch of row){
+            const d = document.createElement('div');
+            d.className = 'pixel c-'+ch;
+            canvas.appendChild(d);
+          }
+        }
+      }
+      render(pattern);
+    </script>
+  </body>
+  </html>

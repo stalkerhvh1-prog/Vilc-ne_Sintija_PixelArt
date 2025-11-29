@@ -1,0 +1,40 @@
+:root{
+  --pixel-size: 26px; /* size of each "pixel" */
+  --gap: 1px; /* grid gap to show pixel edges */
+}
+*{box-sizing:border-box}
+body{
+  font-family: Arial, Helvetica, sans-serif;
+  margin:0;
+  background:#fff;
+  color:#111;
+}
+.site-header{background:#111;color:#fff;padding:14px}
+.site-header h1{margin:0;font-size:1.1rem}
+nav ul{list-style:none;margin:8px 0 0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:#ffee00;text-decoration:none;padding:6px 8px;border-radius:4px}
+nav a:hover{background:rgba(255,255,255,0.06)}
+main{padding:20px}
+.intro{max-width:780px}
+footer{padding:12px 20px;background:#f5f5f5;color:#333}
+
+/* canvas */
+.pixel-canvas{display:grid;grid-template-columns:repeat(16, var(--pixel-size));grid-auto-rows:var(--pixel-size);gap:var(--gap);background:transparent;padding:8px}
+.pixel{width:var(--pixel-size);height:var(--pixel-size);box-shadow:inset 0 0 0 1px rgba(0,0,0,0.06)}
+
+/* Palette classes (use consistent palette across pages) */
+.c-0{background:#ffffff} /* background/white */
+.c-1{background:#ffee00} /* orange */
+.c-2{background:#000000} /* black */
+.c-3{background:#63b24b} /* green stem */
+.c-4{background:#b06bd6} /* purple (for candy) */
+.c-5{background:#dcdcdc} /* light grey */
+.c-6{background:#d88200} /* dark grey */
+/* small helpers */
+.center{display:flex;align-items:center;gap:16px}
+.page-main{display:flex;flex-direction:column;gap:12px}
+
+@media (max-width:600px){
+  :root{--pixel-size:18px}
+  nav ul{gap:6px}
+}

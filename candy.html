@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="lv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Konfekte — PixelArt</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Konfekte (16×16)</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Sākums</a></li>
+          <li><a href="pumpkin.html">Ķirbis</a></li>
+          <li><a href="ghost.html">Spoks</a></li>
+          <li><a href="bat.html">Galvenais ceļš</a></li>
+          <li><a href="candy.html">Konfekte</a></li>
+          <li><a href="hat.html">Cepure</a></li>
+          <li><a href="skull.html">Galvaskauss</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <section class="page-main">
+        <h2>Konfektes attēls</h2>
+        <p>Krāsas: 4=violeta,1=oranža,0=fonā</p>
+        <div id="canvas" aria-label="Konfektes pikseļu attēls"></div>
+      </section>
+    </main>
+    <footer>
+      <p><a href="index.html">Atpakaļ</a></p>
+    </footer>
+    <script>
+      const pattern = [
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0110044444400110",
+        "0011444444441100",
+        "0110044444400110",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ];
+      function render(pattern){
+        const canvas = document.getElementById('canvas');
+        canvas.innerHTML = '';
+        canvas.className = 'pixel-canvas';
+        for(const row of pattern){
+          for(const ch of row){
+            const d = document.createElement('div');
+            d.className = 'pixel c-'+ch;
+            canvas.appendChild(d);
+          }
+        }
+      }
+      render(pattern);
+    </script>
+  </body>
+  </html>

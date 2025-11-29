@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="lv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Galvenais ceļš <title></title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Galvenais ceļš (16×16)</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Sākums</a></li>
+          <li><a href="pumpkin.html">Ķirbis</a></li>
+          <li><a href="ghost.html">Spoks</a></li>
+          <li><a href="bat.html">Galvenais ceļš</a></li>
+          <li><a href="candy.html">Konfekte</a></li>
+          <li><a href="hat.html">Cepure</a></li>
+          <li><a href="skull.html">Galvaskauss</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <section class="page-main">
+        <h2>Murkšķa attēls</h2>
+        <p>Krāsas: 1=oranža (fons),2=melns (dzīvnieks),0=fonā</p>
+        <div id="canvas" aria-label="Murkšķa pikseļu attēls"></div>
+      </section>
+    </main>
+    <footer>
+      <p><a href="index.html">Atpakaļ</a></p>
+    </footer>
+    <script>
+      const pattern = [
+        "0000000000000000",
+        "0000000000000000",
+        "0000000110000000",
+        "0000001111000000",
+        "0000111111110000",
+        "0001111221111000",
+        "0011112002111100",
+        "0011120000211100",
+        "0011200000021100",
+        "0011200000021100",
+        "0011120000211100",
+        "0001112002111000",
+        "0000111221110000",
+        "0000011111100000",
+        "0000001111000000",
+        "0000000220000000"
+      ];
+      function render(pattern){
+        const canvas = document.getElementById('canvas');
+        canvas.innerHTML = '';
+        canvas.className = 'pixel-canvas';
+        for(const row of pattern){
+          for(const ch of row){
+            const d = document.createElement('div');
+            d.className = 'pixel c-'+ch;
+            canvas.appendChild(d);
+          }
+        }
+      }
+      render(pattern);
+    </script>
+  </body>
+  </html>

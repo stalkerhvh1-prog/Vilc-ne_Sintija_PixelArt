@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="lv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ķirbis — PixelArt</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Ķirbis (16×16)</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Sākums</a></li>
+          <li><a href="pumpkin.html">Ķirbis</a></li>
+          <li><a href="ghost.html">Spoks</a></li>
+          <li><a href="bat.html">Galvenais ceļš</a></li>
+          <li><a href="candy.html">Konfekte</a></li>
+          <li><a href="hat.html">Cepure</a></li>
+          <li><a href="skull.html">Galvaskauss</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <section class="page-main">
+        <h2>Ķirbja attēls</h2>
+        <p>Krāsas: 1=oranža, 2=melna, 3=zaļa (kārbandis), 0=fonā.</p>
+        <div id="canvas" aria-label="Ķirbja pikseļu attēls"></div>
+      </section>
+    </main>
+    <footer>
+      <p>Atgriezties: <a href="index.html">Sākums</a></p>
+    </footer>
+
+    <script>
+      // 16x16 pattern: 0=white,1=orange,2=black,3=green
+      const pattern = [
+        "0000000000000000",
+        "0000000066000000",
+        "0000000666600000",
+        "0000666666660000",
+        "0006666666666600",
+        "0066666666666660",
+        "0666662222666666",
+        "0666226662666666",
+        "0666622662666666",
+        "0666663322666666",
+        "0066632266666660",
+        "0006666666666600",
+        "0000666666666000",
+        "0000066666660000",
+        "0000000660000000",
+        "0000000000000000"
+      ];
+
+      function render(pattern){
+        const canvas = document.getElementById('canvas');
+        canvas.innerHTML = '';
+        canvas.className = 'pixel-canvas';
+        for(const row of pattern){
+          for(const ch of row){
+            const d = document.createElement('div');
+            d.className = 'pixel c-'+ch;
+            canvas.appendChild(d);
+          }
+        }
+      }
+      render(pattern);
+    </script>
+  </body>
+  </html>
